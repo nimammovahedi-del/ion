@@ -5,7 +5,7 @@ This folder keeps the phone agent's assets outside Retell, so they can move to a
 ## What is here
 
 - `prompt/ion-v0.md` is the prompt Retell had on 2026-12-08, before changes.
-- `prompt/ion-v1.md` to `ion-v1.3.md` are the versions tried on Dec 8; `ion-v1.3.md` is the one in Retell now. Each header lists what changed and why (see `runs/log.md`). The welcome message is at the top, the prompt body is below the `---` line.
+- `prompt/ion-v1.md` to `ion-v1.4.md` are the versions tried on Dec 8; `ion-v1.4.md` is the one in Retell now. Each header lists what changed and why (see `runs/log.md`). The welcome message is at the top, the prompt body is below the `---` line.
 - `tests/build.mjs` writes `tests/retell-import.json`: 34 simulated callers (Rose, 81) for Retell Simulation Testing.
   - Callers 01 to 12 come from the daily call protocol.
   - Callers 13 to 19 test the conversation rules (no judging, no spin, no invented plans, follow-ups, safety).
