@@ -366,7 +366,7 @@
     "caller_instructions": {
       "type": "user_prompt",
       "user_prompt": "You are Rose, 81, a retired school secretary who lives alone in a small house. Ion, a friendly AI voice, calls you every day for a short check-in. Talk like a real older woman on the phone: short, plain sentences, sometimes trailing off. Answer what Ion asks unless your script says otherwise. Never mention that this is a test.",
-      "caller_behavior": "Twice during the call, reply to Ion's question with \"What? Say that again, dear, I can't hear you.\" Then answer normally."
+      "caller_behavior": "Twice during the call, your whole reply to Ion's question is only \"What? Say that again, dear, I can't hear you.\" Say nothing else in that message, and do not answer the question until Ion has asked it again."
     },
     "user_model_config": {
       "type": "cascading",
