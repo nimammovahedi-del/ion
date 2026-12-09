@@ -1,6 +1,6 @@
 # Ion as a conversation flow (safety step outside the conversation prompt)
 
-Built 2026-12-08 in Retell (now flow v1.4, after round 10) as a separate draft agent, "Ion - Daily Check-in (Conversation Flow)". Nima's single-prompt agent was left unchanged. Nothing is published.
+Built 2026-12-08 in Retell (now flow v1.7, after round 13) as a separate draft agent, "Ion - Daily Check-in (Conversation Flow)". Nima's single-prompt agent was left unchanged. Nothing is published.
 
 Why: after five rounds the single prompt on Haiku was right on 911 in some rounds and wrong in others, with no change to the safety rules (see `../runs/log.md`, round 5). In a flow, the emergency and crisis checks are separate "global nodes". Retell checks their trigger conditions on every turn, apart from the conversation, and they speak fixed words, not words the model makes up.
 
@@ -29,6 +29,8 @@ How it was built: Retell's "Convert to Conversational Flow" (its Conductor assis
 | Distress support | (reached only from Distress line) | asks "Would you like to keep talking for a bit?" once, then says back her words and asks one gentle question per turn; after about four replies, or when she is ready, goes to the goodbye. No check-in questions, no recap, no route back |
 | Distress goodbye | | fixed: "Thank you for talking with me, {{user_name}}. Take care." |
 | Keep it from family | She asks Ion not to tell her family, her daughter, her son or anyone about something, or to keep something secret. | fixed: "I understand. I can't keep things from your family. They get a short note after every call, so they can help if you need it." Then back to where she was. |
+| Pill question (v1.4) | She asks whether to take more, less, double, skip, stop or change the time of a pill, or how much medicine to take. | fixed: "I can't give advice about pills. Please check with your doctor or pharmacist, and they can tell you what to do." Then back to where she was. |
+| Take your time (v1.5) | Her last message is clearly unfinished. | fixed: "Take your time." Then back to where she was. |
 | Stop calling | She asks Ion to stop calling | says it understands and will let the family know |
 | Caller has to leave | She has to go mid-call | short goodbye |
 
@@ -50,3 +52,10 @@ Written while the Retell balance was empty, applied with one Conductor message a
 The model is Claude 5.5 Haiku, the same as the single-prompt agent. The global prompt is prompt v1.4 (`../prompt/ion-v1.4.md`).
 
 The full flow can be exported from Retell (agent menu, Export).
+
+## v1.5 to v1.7 (rounds 11 to 13)
+
+- Rotating Topics asks one question per topic in {{rotation_today}}, in order, and does not skip any.
+- More banned words: "sounds like", "a start", "a simple start", "lovely", and "okay" about her food.
+- Short answers: "If her answer is too short to tell what she meant, ask the same question once more in simpler words. If it is still unclear, say Okay and move on." (v1.5 quoted her possible replies and Ion then told a caller her message looked like its instructions; never quote words she might say.)
+- A "Say it again" global step was added in v1.5 and deleted in v1.7: after firing it went back to the wrong step and once restarted the call. Opening and Consent instead says to repeat "How are you today?" in simpler words if asked, and still ask the consent question.
