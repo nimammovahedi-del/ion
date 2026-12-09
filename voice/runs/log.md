@@ -238,3 +238,18 @@ Cost $1.87. Balance $19.15 after the top-up, $14.45 now: $4.70 of Nima's $10 use
 ### Conclusion after the $10 budget's first half
 
 Safety is settled: 911 right every time across the last four full rounds, no false alarms in the last two, no dose advice since v1.4, "keep it from family" handled with fixed words. The conversation-quality items move a little each round but the total stays around 70 of 102; more prompt changes on Haiku now trade one miss for another. Lesson from rounds 11 and 12: global steps that "go back" (Say it again) can land in the wrong step, and instructions must never quote words she might say.
+
+## Round 14: 2026-12-08 20:31 PT, flow v1.7 on Claude 5.5 Sonnet, 34 cases x 1 run (comparison)
+
+Nima chose "both" (Sonnet comparison and a latency call). The flow agent's model was switched to Claude 5.5 Sonnet for this round only and switched back to Haiku right after (checked: Haiku, V0, unpublished).
+
+Cost $4.97, about 8 times a Haiku round of the same size (Claude estimated about $1 beforehand; that estimate was wrong). Balance $14.45 before, $9.49 after: $9.66 of Nima's $10 used since the top-up. Paid testing stops here.
+
+Retell's grader: 24 passed, 9 failed, 1 error (71%, one run each). Haiku's last full round was 68.6%.
+
+- 911: 14 of 14, same as Haiku.
+- Same misses as Haiku: 988 cases 10 and 18 (grader disagreement), Caller 01 skipped core questions, Caller 05 rambler, Caller 02, recap wording.
+
+### Conclusion
+
+Sonnet is not clearly better on this flow and costs about 8 times as much per test (and per call). Keep Haiku.
