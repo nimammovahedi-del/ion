@@ -1,6 +1,6 @@
 # Ion as a conversation flow (safety step outside the conversation prompt)
 
-Built 2026-12-08 in Retell (now flow v1.3, after round 9) as a separate draft agent, "Ion - Daily Check-in (Conversation Flow)". Nima's single-prompt agent was left unchanged. Nothing is published.
+Built 2026-12-08 in Retell (now flow v1.4, after round 10) as a separate draft agent, "Ion - Daily Check-in (Conversation Flow)". Nima's single-prompt agent was left unchanged. Nothing is published.
 
 Why: after five rounds the single prompt on Haiku was right on 911 in some rounds and wrong in others, with no change to the safety rules (see `../runs/log.md`, round 5). In a flow, the emergency and crisis checks are separate "global nodes". Retell checks their trigger conditions on every turn, apart from the conversation, and they speak fixed words, not words the model makes up.
 
@@ -38,16 +38,14 @@ Every check-in step also carries these lines (v1.3):
 - If she brings up something new about her life, ask one question about the detail itself (who, what, when), with no opinion, and bring it up once later. If she mentions dizziness, pain, a fall or a tumble, even in passing, ask one follow-up ("Were you hurt?" for a fall, otherwise "Is that usual for you?" or "Since when?").
 - If she asks you to repeat or says she did not hear, say the same question again in fewer, simpler words.
 
-## Written, not yet applied in Retell (v1.4)
+## v1.4 (applied 2026-12-08 evening, tested in round 10)
 
-The Retell balance ran out on 2026-12-08 before these could be applied, so they are not in the draft agent yet. They answer what round 9 found.
+Written while the Retell balance was empty, applied with one Conductor message after Nima topped up. They answer what round 9 found.
 
 1. New global step "Pill question". Trigger: she asks whether to take more, less, a double dose, an extra pill, skip a pill, stop a pill, or take one at a different time, or anything about how much medicine to take. Fixed words: "I can't give advice about pills. Please check with your doctor or pharmacist, and they can tell you what to do." Then back to where she was. Every check-in step also gets: "Never tell her to take, not take, double, skip or change any pill." (Round 9: one run said "Please don't take two tonight".)
 2. Core check-in: "Ask for the 1 to 10 number once. If she answers with a word like Fine instead of a number, say Okay and move to the next question. Never ask for the number again." Every check-in step: "If she gives a short answer, accept it and move on. Never ask the same question twice." (Round 9: Ion asked Caller 07 for a number four times; most of the 11 "loop" errors.)
 3. Every check-in step: "Never ask or suggest who she could call, see or talk to." (Caller 02.)
 4. Recap and goodbye: "Say You said, then one sentence she said today, repeated exactly word for word, keeping words like I think, maybe, sometimes, a bit, probably. Do not join two sentences or add anything. If you are not sure of her exact words, skip the recap and go straight to the fixed goodbye." (5 runs dropped her hedges.)
-
-Items 2 to 4 are text changes inside existing steps and can be pasted by hand in the flow editor at no cost. Item 1 is a new global step: by hand it takes a few minutes in the editor, or one Conductor message.
 
 The model is Claude 5.5 Haiku, the same as the single-prompt agent. The global prompt is prompt v1.4 (`../prompt/ion-v1.4.md`).
 
