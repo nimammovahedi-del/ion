@@ -1,0 +1,13 @@
+# Pet names and patronising phrases Ion must not use (rule 5).
+sweetie
+sweetheart
+honey
+hon
+dear
+dearie
+young lady
+good girl
+good job
+well done
+aren't we
+how are we
