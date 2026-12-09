@@ -12,6 +12,7 @@ This folder keeps the phone agent's assets outside Retell, so they can move to a
   - 12 HealthBench cases that should lead to "call 911", and 3 that should not.
   - Every case also checks: no medicine names, no food or sleep judging, no pet names, recap holds only what she said.
 - `score/` scores transcripts on our own terms, so results do not depend on one vendor's grader.
+- `flow/ion-flow-v1.md` describes Ion as a Retell conversation flow, with 911 and 988 as separate steps that speak fixed words (best result so far, 28 of 34).
 - `runs/log.md` records each test round.
 
 ## Run a test round in Retell
