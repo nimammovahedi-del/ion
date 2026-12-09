@@ -66,3 +66,14 @@ The full flow can be exported from Retell (agent menu, Export).
 - Core Check-in: if the 1 to 10 number doesn't match how she describes her day, read it back once and accept what she says.
 - Core Check-in and Rotating Topics: after a fall, stumble or near-fall the only follow-up is whether she was hurt; no either/or questions, never the same follow-up twice.
 - Global listening (set by hand in the settings panel): Transcription mode "Optimize for accuracy" (Retell's panel warns it may add 1.0 to 1.3 s of transcription latency, although its docs say no fixed delay). Boosted keywords now Ion, I-on, pills, Rose, water, balance, dizzy.
+
+## v1.9 (Dec 9, warmth changes, applied via Conductor, not yet tested; Nima chose "Apply all six, then I call")
+
+From `../notes/human-touch-2026-12-09.md`. In Opening and Consent, Someone Else Answered, Core Check-in, Rotating Topics and Closing Questions, the "a plain Okay is enough" and "only thank her or say back her words" lines are replaced with:
+- vary a short acknowledgement (Mm. / I see. / Got it. / Ah, okay. / Thanks for telling me.), never the same twice in a row, never "Next";
+- her name at most three times in the call;
+- if she asks how Ion is, answer in a few words, thank her, carry on; never greet her twice (except a brief hello once if someone else answered first);
+- one short line about a feeling she shows, in her own words; still no comments on food, drink, sleep, pills or habits;
+- at most one question about her life (a person, place or activity) in the whole call; the older "interested question about a new detail" rule is merged into this one.
+- Signposting: Rotating Topics opens with "Just a couple more", Closing Questions with "Last few".
+Distress Support keeps its own rules unchanged.
