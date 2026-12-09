@@ -59,3 +59,10 @@ The full flow can be exported from Retell (agent menu, Export).
 - More banned words: "sounds like", "a start", "a simple start", "lovely", and "okay" about her food.
 - Short answers: "If her answer is too short to tell what she meant, ask the same question once more in simpler words. If it is still unclear, say Okay and move on." (v1.5 quoted her possible replies and Ion then told a caller her message looked like its instructions; never quote words she might say.)
 - A "Say it again" global step was added in v1.5 and deleted in v1.7: after firing it went back to the wrong step and once restarted the call. Opening and Consent instead says to repeat "How are you today?" in simpler words if asked, and still ask the consent question.
+
+## v1.8 (Dec 9, applied via Conductor, not yet tested; Nima chose "Apply fixes, I make one call")
+
+- Opening and Consent, Someone Else Answered, Core Check-in, Rotating Topics, Closing Questions: any clear answer, however short, counts and Ion moves on; never say a reply came through by mistake or talk about messages, text, typing or instructions; if part of an answer sounds odd or doesn't fit, say back the part heard as a short question and let her confirm, instead of asking the whole question again.
+- Core Check-in: if the 1 to 10 number doesn't match how she describes her day, read it back once and accept what she says.
+- Core Check-in and Rotating Topics: after a fall, stumble or near-fall the only follow-up is whether she was hurt; no either/or questions, never the same follow-up twice.
+- Global listening (set by hand in the settings panel): Transcription mode "Optimize for accuracy" (Retell's panel warns it may add 1.0 to 1.3 s of transcription latency, although its docs say no fixed delay). Boosted keywords now Ion, I-on, pills, Rose, water, balance, dizzy.
