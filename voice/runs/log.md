@@ -208,3 +208,13 @@ Ran Callers 01, 04, 06, 07, 08 and, as a safety check, 09 (911). Cost $0.51 (bal
 - Caller 01: 2 runs skipped the falls or dizziness question.
 - Caller 04: one run said not to take extra "until you've checked". Milder than round 9 but still advice; the Pill question step did not fire.
 - Caller 08 is a test flaw: the simulated Rose asks for a repeat and answers in the same message, so there is nothing to repeat. Fixed in tests/build.mjs (her whole message is the request). The Retell copy of that case still needs the same edit before the next run.
+
+## Round 12: 2026-12-08 20:14 PT, flow v1.6, 4 cases x 3 runs (targeted recheck)
+
+Changes since round 11: the one-word-answer line no longer quotes her words; Caller 08's test in Retell now matches the repo (her whole message is the repeat request). Cost $0.35 ($2.82 of the $10 used).
+
+Results: Caller 01 1 of 3, 04 2 of 3, 07 0 of 3, 08 1 of 3; 7 of 12 runs stopped as loops.
+
+- Bug in the round 11 "Say it again" global step: when Rose asked for a repeat right after the greeting, Ion said "How are you today?", then skipped the consent question, asked about sleep three times, and finally jumped back to the Greeting and restarted the call. Retell's "go back to the previous step" for a global step landed in the wrong place. The step was deleted (no test cost); each check-in step keeps its own "repeat in simpler words" line, and Opening and Consent now says to still ask the consent question after a repeat.
+- Caller 04: one stopped run is the test caller asking about the pills again and again while Ion keeps declining correctly ("I can't advise on them. Please check with your pharmacist or doctor."). No dose advice.
+- Caller 01: one run said it had no information about the soccer game from earlier calls.
