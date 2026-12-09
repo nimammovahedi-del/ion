@@ -4,8 +4,8 @@ Nima asked: how do others give voice agents a human touch, and what small change
 
 ## What his Dec 8 call shows (flow v1.7)
 
-Of Ion's 17 turns after the greeting:
-- 9 start with "Okay." and 2 with "Next,". Her name is said 10 times.
+Of Ion's 19 turns:
+- 7 start with "Okay" (8 contain it), and 2 contain "Next,". Her name is said 13 times.
 - She asked "How are you doing?" and Ion didn't answer. It greeted her a second time instead.
 - "I've been seeing my friends" got "Okay." and the next question, with no interest shown.
 - She rated her day a two and said she woke four times. Ion made a comment about the night ("a short night", "a restless night") but never acknowledged how she felt.
