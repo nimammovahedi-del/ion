@@ -1,36 +1,47 @@
 ---
-/** The warm card used by the small pages (thanks, not found): words on the left, Ion with a small picture on the right. */
-import Capybara from '@/components/ui/Capybara.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Doodle from './Doodle.astro';
-interface Props { eyebrow: string; title: string; tone2: string; doodle: 'envelope' | 'search' | 'lock'; waves?: boolean }
-const { eyebrow, title, tone2, doodle, waves = false } = Astro.props;
+/**
+ * The dark misty panel used by the small pages (thanks, not found, privacy):
+ * a small label, a huge heading with a quiet second line, a lede and up to two big link cards.
+ */
+import { field, stripes, disc } from '@/lib/draw/kit';
+interface Action { href: string; label: string }
+interface Props { eyebrow: string; title: string; tone2: string; actions?: Action[]; compact?: boolean }
+const { eyebrow, title, tone2, actions = [], compact = false } = Astro.props;
 ---
-<section class="msg wrap" aria-labelledby="msg-title">
-  <div class="msg-card">
-    <div class="msg-copy">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 id="msg-title" class="h1">{title}<span class="tone-2">{tone2}</span></h1>
-      <slot />
+<div class="mist msg-wrap">
+  <section class:list={['ph dark msg', { 'msg--compact': compact }]} aria-labelledby="msg-title">
+    <Fragment set:html={field('hero')} />
+    <div class="msg-in">
+      <p class="msg-eye"><span class="msg-dot" aria-hidden="true"></span>{eyebrow}</p>
+      <h1 id="msg-title" class="msg-h">{title}<span class="msg-h2">{tone2}</span></h1>
+      <div class="msg-side">
+        <div class="msg-copy"><slot /></div>
+        {actions.length > 0 && (
+          <div class="msg-acts">
+            {actions.map((a, i) => <a class:list={['bcard', { 'bcard--glass': i > 0 }]} href={a.href}>{a.label}<Fragment set:html={disc} /></a>)}
+          </div>
+        )}
+      </div>
     </div>
-    <div class="msg-pic" aria-hidden="true">
-      <Capybara size={280} ground="var(--surface)" label="" waves={waves} />
-      <span class="msg-doodle"><Doodle name={doodle} size={64} /></span>
-    </div>
-  </div>
-</section>
+    <Fragment set:html={stripes([1, 2, 3, 4, 6, 8, 11])} />
+  </section>
+</div>
 <style>
-  .msg { padding-top: var(--s-12); }
-  .msg-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-12); background: var(--acc-soft); border-radius: var(--r-xl); padding: var(--s-12) var(--s-16); }
-  .msg-copy { display: flex; flex-direction: column; gap: var(--s-5); max-width: 38rem; }
-  .msg-pic { position: relative; }
-  .msg-doodle { position: absolute; left: -0.75rem; bottom: 0.5rem; display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-2); }
-  @media (max-width: 48rem) {
-    .msg { padding-top: var(--s-8); }
-    .msg-card { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); }
-    .msg-pic { order: -1; justify-self: start; }
-    .msg-pic :global(.capy) { width: 9rem; }
-    .msg-doodle { width: 3.5rem; height: 3.5rem; }
-    .msg-doodle :global(svg) { width: 2.25rem; }
+  .msg-wrap { padding-inline: clamp(14px, 2vw, 28px); }
+  .msg { min-height: 620px; padding: 40px clamp(18px, 3vw, 40px) 170px; overflow: hidden; display: flex; flex-direction: column; }
+  .msg--compact { min-height: 0; padding-bottom: 150px; }
+  .msg-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; flex: 1; align-content: start; }
+  .msg-eye { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--hs); }
+  .msg-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .msg-h { grid-column: 1 / 4; font-size: clamp(44px, 7vw, 104px); line-height: .9; letter-spacing: -.05em; margin-left: -.03em; text-wrap: balance; }
+  .msg-h2 { display: block; color: var(--hs); }
+  .msg-side { grid-column: 4; display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  .msg-copy { display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.35; color: var(--hx); }
+  .msg-copy :global(a) { color: var(--hx); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .msg-acts { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 1000px) {
+    .msg-in { grid-template-columns: minmax(0, 1fr); }
+    .msg-h, .msg-side { grid-column: 1; }
+    .msg { min-height: 0; }
   }
 </style>

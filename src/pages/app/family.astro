@@ -6,7 +6,6 @@ import Chip from '@/components/ui/Chip.astro';
 import Button from '@/components/ui/Button.astro';
 import Part from '@/components/app/care/Part.astro';
 import Avatar from '@/components/app/care/Avatar.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import ListRow from '@/components/app/care/ListRow.astro';
 import FormCard from '@/components/app/care/FormCard.astro';
 import Field from '@/components/app/care/Field.astro';
@@ -35,7 +34,6 @@ const HEAR = [
 <AppLayout title="Family circle" active="family"
   heading="Who is looking out for her."
   lede={`${names.join(', ')}, and ${parent.short} herself.`}>
-  <HeadArt slot="head-art" name="family" center={parent.short.charAt(0)} people={circle.map((p, i) => ({ initials: p.initials, tone: toneAt(i) }))} />
   <Button slot="head-actions" href="#add" variant="secondary" size="sm"><Icon name="plus" size={16} />Invite someone</Button>
   <LiveRegion />
 

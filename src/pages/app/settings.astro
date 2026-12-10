@@ -2,12 +2,11 @@
 import AppLayout from '@/layouts/AppLayout.astro';
 import Icon from '@/components/ui/Icon.astro';
 import IconBadge from '@/components/ui/IconBadge.astro';
-import Capybara from '@/components/ui/Capybara.astro';
+import IonMark from '@/components/ui/IonMark.astro';
 import Switch from '@/components/app/care/Switch.astro';
 import Part from '@/components/app/care/Part.astro';
 import Avatar from '@/components/app/care/Avatar.astro';
 import Bubble from '@/components/app/care/Bubble.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import TopicToggle from '@/components/app/care/TopicToggle.astro';
 import DayPills from '@/components/app/care/DayPills.astro';
 import ExampleNote from '@/components/app/care/ExampleNote.astro';
@@ -44,7 +43,6 @@ const dayLabel = `Her day. Ion calls at ${settings.time}${retryOffsets.length ? 
 <AppLayout title="Call settings" active="settings"
   heading="Her daily call."
   lede="When Ion calls and what it asks. Changes take effect from the next call.">
-  <HeadArt slot="head-art" name="phone" />
   <LiveRegion />
   <p class="paused-banner" data-paused-banner hidden><Icon name="clock" size={18} /><span>Calls are paused. Ion will not call {parent.short} until you switch this off.</span></p>
 
@@ -135,7 +133,7 @@ const dayLabel = `Her day. Ion calls at ${settings.time}${retryOffsets.length ? 
     <aside class="side" aria-labelledby="preview-title">
       <div class="preview">
         <div class="preview-head">
-          <Capybara size={88} ground="var(--surface)" label="Ion the capybara, on the phone" />
+          <IonMark size={56} label="Ion, on the phone" />
           <div>
             <h2 id="preview-title">How the call opens</h2>
             <p class="next"><Icon name="today" size={16} /><span data-next>Next call: Wednesday at {settings.time}</span></p>

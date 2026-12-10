@@ -11,16 +11,15 @@ const { as: Tag = 'div', tone = 'surface', pad = 'md', class: cls = '', ...rest 
 ---
 <Tag class:list={['card', `card-${tone}`, `pad-${pad}`, cls]} {...rest}><slot /></Tag>
 <style>
+  /* Mist: flat panels with hairlines, lightly rounded. */
   .card { border-radius: var(--r-lg); min-width: 0; }
-  .card-surface { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-  .card-paper { background: var(--paper); }
+  .card-surface { background: var(--white); border: 1px solid var(--line); }
+  .card-paper { background: var(--card); }
   .card-soft { background: var(--acc-soft); }
-  .card-cream { background: var(--cream); }
-  .card-leaf { background: var(--leaf-soft); }
-  .card-butter { background: var(--butter-soft); }
-  .card-sky { background: var(--sky-soft); }
-  .card-deep { background: var(--deep); color: var(--on-deep); }
-  .card-acc { background: var(--acc); color: var(--on-acc); }
+  .card-cream { background: var(--bg); border: 1px solid var(--line); }
+  .card-leaf, .card-butter, .card-sky { background: var(--panel); }
+  .card-deep { background: var(--dark); color: var(--dark-ink); }
+  .card-acc { background: var(--acc); color: var(--acc-ink); }
   .pad-none { padding: 0; overflow: hidden; }
   .pad-sm { padding: var(--s-4); }
   .pad-md { padding: var(--s-5); }

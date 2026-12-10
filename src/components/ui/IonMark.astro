@@ -1,0 +1,11 @@
+---
+/** Ion, shown as the I-on mark (a voice going out) on a dark teal disc. Decorative unless a label is given. Without a size it fills its box. */
+import { logo } from '@/lib/draw/kit';
+interface Props { size?: number; label?: string; class?: string }
+const { size, label = '', class: cls = '' } = Astro.props;
+---
+<span class:list={['ionmark', cls]} style={size ? `--im:${size}px` : undefined} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}><Fragment set:html={logo} /></span>
+<style>
+  .ionmark { flex: none; display: inline-grid; place-items: center; width: var(--im, 100%); height: var(--im, 100%); border-radius: 50%; background: var(--deep, var(--ink)); color: var(--white); }
+  .ionmark :global(svg) { width: 52%; height: 52%; }
+</style>

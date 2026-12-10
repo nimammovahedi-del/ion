@@ -6,7 +6,6 @@ import Button from '@/components/ui/Button.astro';
 import Part from '@/components/app/care/Part.astro';
 import Avatar from '@/components/app/care/Avatar.astro';
 import Bubble from '@/components/app/care/Bubble.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import HowFlow from '@/components/app/care/HowFlow.astro';
 import ServiceArt from '@/components/app/care/ServiceArt.astro';
 import AlsoOn from '@/components/app/care/AlsoOn.astro';
@@ -25,7 +24,6 @@ const how = [
 <AppLayout title="Services" active="services"
   heading="Errands I-on could help with."
   lede="Coming later. None of this is ready yet.">
-  <HeadArt slot="head-art" name="errands" />
   <LiveRegion />
 
   <Part id="planned" title="What is planned" icon="cart" tone="leaf">

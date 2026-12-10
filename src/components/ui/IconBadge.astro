@@ -7,17 +7,18 @@ const px = { sm: 16, md: 20, lg: 26, xl: 34 }[size];
 ---
 <span class:list={['ib', `ib-${tone}`, `ib-${size}`, { round }, cls]} aria-hidden="true"><Icon name={name} size={px} /></span>
 <style>
-  .ib { flex: none; display: inline-grid; place-items: center; border-radius: 32%; color: var(--ink); }
+  /* Mist: a line icon on a quiet square tile. Tones are kept for variety but all sit in the cool family. */
+  .ib { flex: none; display: inline-grid; place-items: center; border-radius: var(--r-sm); color: var(--ink); background: var(--panel); }
   .ib.round { border-radius: 50%; }
   .ib-sm { width: 2rem; height: 2rem; }
   .ib-md { width: 2.75rem; height: 2.75rem; }
   .ib-lg { width: 3.5rem; height: 3.5rem; }
   .ib-xl { width: 4.5rem; height: 4.5rem; }
   .ib-acc { background: var(--acc-soft); color: var(--acc-text); }
-  .ib-leaf { background: var(--leaf-soft); color: var(--leaf-text); }
-  .ib-butter { background: var(--butter-soft); }
-  .ib-sky { background: var(--sky-soft); }
-  .ib-paper { background: var(--paper); }
-  .ib-surface { background: var(--surface); }
-  .ib-deep { background: var(--deep); color: var(--on-deep); }
+  .ib-leaf { background: var(--panel); color: var(--ink); }
+  .ib-butter { background: var(--panel); color: var(--ink); }
+  .ib-sky { background: var(--panel); color: var(--ink); }
+  .ib-paper { background: var(--card); }
+  .ib-surface { background: var(--white); border: 1px solid var(--line); }
+  .ib-deep { background: var(--dark); color: var(--dark-ink); }
 </style>

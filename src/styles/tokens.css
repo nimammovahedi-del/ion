@@ -52,7 +52,7 @@
   --leaf-soft: #e4f2ea;
   --leaf-text: #24664a;
   --butter: #f4dc9a;
-  --butter-soft: #fbf2d6;
+  --butter-soft: var(--panel);   /* Mist: soft surfaces stay cool; use --warn-soft for attention */
   --sky: #bcdbe6;
   --sky-soft: #e5f1f5;
   --sun: #f2a93b;          /* decoration only, never text */
@@ -81,10 +81,10 @@
   --r-pill: 9999px;
   --r-sm: 0.5rem;
   --r-md: 0.625rem;
-  --r-lg: 0.875rem;   /* cards */
-  --r-xl: 1rem;       /* big panels */
-  --shadow-1: 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent), 0 6px 16px color-mix(in srgb, var(--ink) 6%, transparent);
-  --shadow-2: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 14px 34px color-mix(in srgb, var(--ink) 10%, transparent);
+  --r-lg: 0.625rem;   /* cards */
+  --r-xl: 0.75rem;       /* big panels */
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  --shadow-2: 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent), 0 8px 24px color-mix(in srgb, var(--ink) 6%, transparent);
   --shadow-3: 0 18px 44px color-mix(in srgb, var(--ink) 20%, transparent);
   --hair: color-mix(in srgb, var(--ink) 16%, transparent);
   --print-paper: var(--white);

@@ -908,7 +908,7 @@ body.mist{overflow-x:hidden}
 .mist .gb-link .disc{color:var(--white)}.mist .gb-link .disc svg{stroke:var(--h2)}
 
 /* content of the older app screens, below the Mist header */
-.app-body{max-width:var(--page);margin:56px auto 0;padding-inline:var(--gutter);display:flex;flex-direction:column;gap:var(--s-8)}
+.app-body{margin:56px 0 0;padding-inline:var(--gutter);display:flex;flex-direction:column;gap:72px;font-size:1.0625rem}
 .app-body .head-actions:empty{display:none}
 
 /* site footer: a dark misty panel with the standing line in its own card */
