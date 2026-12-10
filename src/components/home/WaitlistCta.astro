@@ -1,0 +1,62 @@
+---
+/**
+ * The waitlist, as the closing dark panel of the home page. A plain form that posts to /api/waitlist and works without
+ * JavaScript (the function redirects to /thanks/ or back here with ?waitlist=<error>). With JavaScript the form sends JSON
+ * and shows the result in place.
+ */
+import { CARING_FOR, WAITLIST_MESSAGES } from '@/data/site';
+import { disc, field } from '@/lib/draw/kit';
+interface Props { source?: string }
+const { source = 'home' } = Astro.props;
+---
+<section class="ph dark cta" id="waitlist" aria-labelledby="wl-h">
+  <Fragment set:html={field('hero')} />
+  <div style="display:flex;justify-content:space-between;gap:16px" class="hs"><span>Waitlist</span><span>(We write once, when it is ready)</span></div>
+  <div style="display:flex;flex-direction:column;gap:36px">
+    <h2 id="wl-h">Be first to hear<br />when Ion starts calling.</h2>
+    <form class="form" method="post" action="/api/waitlist" data-waitlist novalidate>
+      <label for="wl-email">Your email<input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="wl-status" spellcheck="false" placeholder="you@example.com" /></label>
+      <label for="wl-caring">Who are you looking out for? (optional)<select id="wl-caring" name="caring_for"><option value="">Choose one, or leave this</option>{CARING_FOR.map((o) => <option value={o.value}>{o.label}</option>)}</select></label>
+      <div class="hp" aria-hidden="true"><label for="wl-company">Leave this empty</label><input id="wl-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+      <input type="hidden" name="source" value={source} />
+      <button class="bcard" type="submit">Join the waitlist<Fragment set:html={disc} /></button>
+    </form>
+    <p id="wl-status" class="wl-status" role="status" aria-live="polite" tabindex="-1"></p>
+    <noscript><p class="hs wl-fine">If you come back to this page after pressing Join, your address was not saved. Please check it and try again.</p></noscript>
+    <div class="wl-foot hs">
+      <p>One email when I-on is ready. Nothing else. We keep your email, the optional answer, which page you joined from and the day. See <a href="/privacy/">privacy</a>.</p>
+    </div>
+  </div>
+</section>
+<script define:vars={{ MESSAGES: WAITLIST_MESSAGES }} is:inline>
+  (function () {
+    var form = document.querySelector('form[data-waitlist]');
+    if (!form) return;
+    var status = document.getElementById('wl-status');
+    var email = form.querySelector('#wl-email');
+    var button = form.querySelector('button[type="submit"]');
+    function say(key, ok) { status.textContent = MESSAGES[key] || MESSAGES.error; status.dataset.state = ok ? 'ok' : 'error'; }
+    function invalid(on) { if (on) email.setAttribute('aria-invalid', 'true'); else email.removeAttribute('aria-invalid'); }
+    // Coming back from a plain form post: /?waitlist=<error>#waitlist
+    var back = new URLSearchParams(location.search).get('waitlist');
+    if (back) { say(back, false); if (back === 'invalid-email') invalid(true); status.focus(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!email.value.trim() || !email.checkValidity()) { invalid(true); say('invalid-email', false); email.focus(); return; }
+      invalid(false);
+      var body = {};
+      new FormData(form).forEach(function (v, k) { if (typeof v === 'string') body[k] = v; });
+      button.disabled = true;
+      status.dataset.state = '';
+      status.textContent = 'Sending...';
+      fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'error' }; }); })
+        .then(function (res) {
+          if (res && res.ok) { form.reset(); say('ok', true); status.focus(); }
+          else { var key = (res && res.error) || 'error'; say(key, false); if (key === 'invalid-email') { invalid(true); email.focus(); } }
+        })
+        .catch(function () { say('error', false); })
+        .finally(function () { button.disabled = false; });
+    });
+  })();
+</script>

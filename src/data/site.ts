@@ -81,8 +81,8 @@ export const GAP = {
 /** The three things the family gets, shown as pictures in the hero panel. */
 export const GETS = [
   { id: 'call', label: 'The call', text: 'A few easy minutes' },
-  { id: 'report', label: 'The report', text: 'Plain words, beside her usual' },
-  { id: 'steps', label: 'The next steps', text: 'Nothing happens until you say yes' },
+  { id: 'report', label: 'The report', text: 'Beside her usual' },
+  { id: 'steps', label: 'Next steps', text: 'Your yes first' },
 ];
 
 /** What Ion asks about. Everyday topics, never a test. */
@@ -133,8 +133,6 @@ export const FAQS = [
     a: ['Answers that sound different from her usual are shown first in the report, in plain words, for the family to read.', 'I-on is not an emergency service. It does not send help and does not watch over her between calls. In an emergency, call 911.'] },
   { q: 'Does she need a smartphone or an app?',
     a: ['No. Ion calls an ordinary phone, landline or mobile. There is nothing for her to install, charge or learn. The app is for the family.'] },
-  { q: 'Who is the capybara?',
-    a: ['That is Ion, the character behind the voice. Capybaras are known for being calm and getting along with everyone, which felt right for a morning call.', 'Ion is not a person and does not pretend to be one.'] },
   { q: 'Can I choose what Ion asks about?',
     a: ['Partly. Sleep, meals, pain, medicines and falls are always on the list. You can turn the other topics on or off, and add a question of your own for tomorrow\'s call.'] },
   { q: 'What does it cost?',
@@ -168,10 +166,8 @@ export const WAITLIST_MESSAGES: Record<string, string> = {
  * Labels come from siteNav in nav.ts where a section is listed there; `label` here is used for the rest.
  */
 export const HOME_SECTIONS = [
-  { id: 'why', label: 'Why it matters' },
-  { id: 'how', label: 'How it works' },
   { id: 'see', label: 'What you see' },
-  { id: 'parent', label: 'For your parent' },
-  { id: 'care', label: 'Built with care' },
+  { id: 'how', label: 'How it works' },
+  { id: 'asks', label: 'What Ion asks' },
   { id: 'questions', label: 'Questions' },
 ];

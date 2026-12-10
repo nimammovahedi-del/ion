@@ -2,6 +2,7 @@
 // In r1 they return the example family. In r2 they will read the signed-in family's data,
 // so pages will not need to change. Keep them async for that reason.
 import * as ex from '@/data/example';
+import * as rep from '@/data/example-report';
 import type { DayPoint, MetricId, MetricSeries, PillAnswer, PillDay } from '@/data/types';
 
 export const getToday = async () => ex.TODAY;
@@ -91,3 +92,6 @@ export async function getPillTimesTaken(n: number) {
 
 /** The morning as a short timeline for Today: called, she answered, report written, what waits for the family, what comes later. */
 export const getDayFlow = async () => ex.dayFlow;
+
+// ---- Added for the Mist look of Today, Trends and the home page ----
+export const getReportExtras = async () => rep;

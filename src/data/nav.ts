@@ -29,10 +29,9 @@ export const appNav: NavItem[] = [
 
 export const siteNav: NavItem[] = [
   { id: 'home', label: 'Home', href: '/', icon: 'home', access: 'public' },
-  { id: 'why', label: 'Why it matters', href: '/#why', icon: 'heart', access: 'public' },
-  { id: 'how', label: 'How it works', href: '/#how', icon: 'phone', access: 'public' },
   { id: 'see', label: 'What you see', href: '/#see', icon: 'trends', access: 'public' },
-  { id: 'care', label: 'Built with care', href: '/#care', icon: 'shield', access: 'public' },
+  { id: 'how', label: 'How it works', href: '/#how', icon: 'phone', access: 'public' },
+  { id: 'asks', label: 'What Ion asks', href: '/#asks', icon: 'chat', access: 'public' },
   { id: 'questions', label: 'Questions', href: '/#questions', icon: 'question', access: 'public' },
 ];
 
