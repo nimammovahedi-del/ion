@@ -1,58 +1,98 @@
 ---
 /**
- * Frame for the marketing pages: a floating pill menu that stays at the top of the window, the footer and the standing line.
- * On the home page the menu marks the section you are reading (a small scroll listener; without JavaScript the links simply work).
+ * Frame for the marketing pages in the Mist look.
+ * Header: one dark glass bar that stays at the top. Logo and an "In development" badge, the page sections, the example app and the waitlist.
+ * On narrow screens the sections fold into a Menu button (a native details element, so it works without JavaScript).
+ * Footer: a dark misty panel with the links, the sources, and the standing line in its own card.
+ * `look="mist"` puts the page itself in the Mist look (the home page). Other pages keep their own styles inside the new frame.
  */
 import BaseLayout from './BaseLayout.astro';
-import Button from '@/components/ui/Button.astro';
 import { siteNav, STANDING_LINE } from '@/data/nav';
-import { HOME_SECTIONS } from '@/data/site';
-/** joined: the visitor has just joined the waitlist, so the menu does not ask again. */
-interface Props { title: string; description?: string; active?: string; joined?: boolean }
-const { title, description, active = 'home', joined = false } = Astro.props;
-// One link per section of the home page, in page order. The label comes from nav.ts where the section is listed there.
+import { HOME_SECTIONS, WHY, sourceLine } from '@/data/site';
+import { disc, field, ico, logo } from '@/lib/draw/kit';
+/** joined: the visitor has just joined the waitlist, so the header does not ask again. */
+interface Props { title: string; description?: string; active?: string; joined?: boolean; look?: 'mist' | 'plain' }
+const { title, description, active = 'home', joined = false, look = 'plain' } = Astro.props;
 const links = HOME_SECTIONS.map((s) => {
   const n = siteNav.find((x) => x.id === s.id);
   return { id: s.id, label: n?.label ?? s.label, href: n?.href ?? `/#${s.id}` };
 });
+const sources = [WHY.alone.source, WHY.falls.source, WHY.carers.source];
 ---
-<BaseLayout title={title} description={description} bodyClass="site">
-  <header class="site-head wrap">
-    <div class="navpill">
-      <a class="brand" href="/" aria-label="I-on home">I-on<span class="brand-dot" aria-hidden="true"></span></a>
-      <nav aria-label="Main">
-        <ul role="list" class="navtrack" data-spy={active === 'home' ? '' : undefined}>
+<BaseLayout title={title} description={description} bodyClass={look === 'mist' ? 'mist site' : 'site'}>
+  <div class="mist sb-wrap">
+    <header class="sitebar mwrap">
+      <a class="logo" href="/" aria-label="I-on home"><Fragment set:html={logo} />I-on</a>
+      <span class="badge">In development</span>
+      <nav class="snav" aria-label="Main">
+        <ul role="list" data-spy={active === 'home' ? '' : undefined}>
           {links.map((n) => <li><a href={n.href} data-spy-link={n.id}>{n.label}</a></li>)}
         </ul>
       </nav>
-      <div class="navcta">
-        {joined
-          ? <a class="applink applink-only" href="/app/">See the example app</a>
-          : <Fragment><a class="applink" href="/app/">See the example app</a><Button href="/#waitlist" arrow>Join the waitlist</Button></Fragment>}
+      <div class="sb-right">
+        <a class="ghost" href="/app/">Example app</a>
+        {!joined && <a class="solid" href="/#waitlist">Join the waitlist<Fragment set:html={disc} /></a>}
       </div>
-    </div>
-  </header>
-  <main id="main"><slot /></main>
-  <footer class="site-foot wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="brand" href="/" aria-label="I-on home">I-on<span class="brand-dot" aria-hidden="true"></span></a>
-        <p class="small muted">A daily call for your parent. A clear picture for you.</p>
+      <details class="mnav">
+        <summary><Fragment set:html={ico('menu', 'ico i-open') + ico('close', 'ico i-close')} />Menu</summary>
+        <nav class="mnav-p" aria-label="Main, small screens">
+          {links.map((n) => <a href={n.href}>{n.label}</a>)}
+          <hr />
+          <a href="/app/">See the example app<Fragment set:html={ico('arrow')} /></a>
+          {!joined && <a class="go" href="/#waitlist">Join the waitlist<Fragment set:html={ico('arrow')} /></a>}
+        </nav>
+      </details>
+    </header>
+  </div>
+  <main id="main" class={look === 'mist' ? undefined : 'plain-main'}><slot /></main>
+  <div class="mist">
+    <footer class="sfoot ph dark">
+      <Fragment set:html={field('foot')} />
+      <div class="sf-top">
+        <div class="sf-brand">
+          <a class="logo" href="/" aria-label="I-on home"><Fragment set:html={logo} />I-on</a>
+          <p>A short, friendly call for your parent each morning. A plain report for the family.</p>
+        </div>
+        <div>
+          <h2>The idea</h2>
+          <ul role="list">
+            <li><a href="/#see">What you see</a></li>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#asks">What Ion asks</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Try it</h2>
+          <ul role="list">
+            <li><a href="/app/">Example app</a></li>
+            <li><a href="/app/trends/">Trends</a></li>
+            {!joined && <li><a href="/#waitlist">Join the waitlist</a></li>}
+          </ul>
+        </div>
+        <div>
+          <h2>About</h2>
+          <ul role="list">
+            <li><a href="/#questions">Questions</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+          <p class="sf-note">In development. Not calling anyone yet.</p>
+        </div>
       </div>
-      <nav aria-label="Footer">
-        <ul role="list" class="foot-links">
-          <li><a href="/#how">How it works</a></li>
-          <li><a href="/#questions">Questions</a></li>
-          <li><a href="/app/">See the example app</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="standing">{STANDING_LINE} In an emergency, call 911.</p>
-    <p class="small muted">© 2026 I-on. In development. The family shown on this site is invented.</p>
-  </footer>
+      <div class="sf-stand">
+        <Fragment set:html={ico('shield')} />
+        <p>{STANDING_LINE}</p>
+        <span class="sf-911">In an emergency, call 911</span>
+      </div>
+      <p class="sf-src">Figures on this site come from {sources.map((s, i) => <Fragment>{i > 0 && (i === sources.length - 1 ? ' and ' : ', ')}<a href={s.href}>{sourceLine(s)}</a></Fragment>)}.</p>
+      <div class="sf-bot">
+        <span>© 2026 I-on</span>
+        <span>The family shown on this site is invented. Example data only.</span>
+      </div>
+      <p class="sf-word" aria-hidden="true">I-on</p>
+    </footer>
+  </div>
   <script is:inline>
-    // Mark the section being read in the menu. The current one is the last whose top has passed the upper third of the window.
+    // Mark the section being read in the header. The current one is the last whose top has passed the upper third of the window.
     (function () {
       var track = document.querySelector('[data-spy]');
       if (!track) return;
@@ -65,55 +105,16 @@ const links = HOME_SECTIONS.map((s) => {
         els.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < line) current = links[i]; });
         if (current === now) return;
         if (now) now.removeAttribute('aria-current');
-        if (current) {
-          current.setAttribute('aria-current', 'location');
-          // On a narrow screen the menu scrolls sideways inside its own box: keep the current link in view.
-          if (track.scrollWidth > track.clientWidth) track.scrollLeft = current.offsetLeft - track.clientWidth / 2 + current.offsetWidth / 2;
-        }
+        if (current) current.setAttribute('aria-current', 'location');
         now = current;
       }
       window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
       update();
     })();
+    // Close the small-screen menu after a link is chosen.
+    document.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
   </script>
 </BaseLayout>
-<style>
-  /* The menu floats over the page and stays put. Clicks beside the pill go through to the page. */
-  .site-head { position: sticky; top: 0; z-index: 30; padding-top: var(--s-4); pointer-events: none; }
-  .navpill { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); max-width: 74rem; margin-inline: auto; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: 2rem; box-shadow: var(--shadow-2); }
-  .navpill nav { min-width: 0; }
-  .brand { flex: none; display: inline-flex; align-items: center; gap: 0.25rem; min-height: var(--tap); font-size: 1.625rem; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
-  .brand:hover { color: var(--ink); }
-  .brand-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--acc); }
-  .navtrack { display: flex; align-items: center; gap: 0.125rem; padding: 0.25rem; border-radius: var(--r-pill); background: var(--grey-1); overflow-x: auto; scrollbar-width: none; }
-  .navtrack::-webkit-scrollbar { display: none; }
-  .navtrack a { display: flex; align-items: center; min-height: var(--tap); padding: 0 0.875rem; border-radius: var(--r-pill); font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
-  .navtrack a:hover { color: var(--ink); }
-  .navtrack a:focus-visible { outline-offset: -3px; border-radius: var(--r-pill); }
-  .navtrack a[aria-current] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: var(--shadow-1); }
-  .navcta { flex: none; display: flex; align-items: center; gap: var(--s-2); }
-  .applink { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3); font-size: 0.9375rem; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .applink:hover { color: var(--acc-text); }
-  .applink-only { padding-inline: var(--s-4); }
-  /* Section links land clear of the floating menu. */
-  :global(html) { scroll-padding-top: 6.5rem; }
-  @media (max-width: 56rem) {
-    :global(html) { scroll-padding-top: var(--s-4); }
-    .site-head { position: relative; padding-top: var(--s-4); }
-    .navpill { flex-wrap: wrap; padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); }
-    .navpill nav { order: 3; flex: 1 1 100%; }
-    .applink:not(.applink-only) { display: none; }
-  }
-  @media (max-width: 26rem) {
-    .navpill { padding: var(--s-3); }
-    .navtrack a { padding: 0 0.75rem; }
-  }
-  .site-foot { display: flex; flex-direction: column; gap: var(--s-5); margin-top: var(--s-24); padding-bottom: var(--s-12); }
-  /* the rule sits on the content column, not on the padded wrapper */
-  .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-6); padding-top: var(--s-10); border-top: 1px solid var(--line); }
-  .foot-brand { display: flex; flex-direction: column; gap: var(--s-1); }
-  .foot-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
-  .foot-links a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; }
-  .foot-links a:hover { color: var(--acc-text); text-decoration: underline; }
-  .standing { align-self: flex-start; max-width: 100%; font-size: 0.9375rem; color: var(--ink); background: var(--paper); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); }
+<style is:global>
+  .plain-main { display: block; padding-top: var(--s-8); }
 </style>

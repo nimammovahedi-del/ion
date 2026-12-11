@@ -15,16 +15,17 @@ const { tone = 'info', dot = false, class: cls = '' } = Astro.props;
   <slot />
 </span>
 <style>
-  .chip { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.75rem; padding: 0 0.75rem; border-radius: var(--r-pill); font-size: 0.8125rem; font-weight: 500; line-height: 1; white-space: nowrap; }
-  .chip-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: currentColor; }
-  .chip-changed { background: var(--acc); color: var(--on-acc); }
-  .chip-check { background: var(--deep); color: var(--on-deep); }
-  .chip-little { background: var(--butter-soft); color: var(--ink); border: 1px solid var(--butter); }
-  .chip-usual { background: var(--leaf-soft); color: var(--ink); }
-  .chip-done { background: var(--grey-1); color: var(--ink); }
-  .chip-waiting { background: var(--butter); color: var(--ink); }
-  .chip-waiting .chip-dot { background: var(--acc-text); }
-  .chip-working { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
-  .chip-info { background: var(--grey-1); color: var(--ink-2); }
-  .chip-source { min-height: 1.5rem; padding: 0 0.625rem; background: var(--grey-1); color: var(--ink-2); font-size: var(--fs-xs); font-weight: 500; }
+  /* Mist chips: a small pill with a dot of the same colour as the words. Words always carry the state. */
+  .chip { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.75rem; padding: 0 0.625rem; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; font-weight: 500; line-height: 1; white-space: nowrap; }
+  .chip-dot { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: currentColor; }
+  .chip-changed { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+  .chip-check { border-color: var(--acc); color: var(--acc-text); }
+  .chip-little { background: var(--acc-soft); border-color: var(--acc-soft); color: var(--acc-text); }
+  .chip-usual { color: var(--muted); }
+  .chip-done { background: var(--panel); border-color: var(--panel); color: var(--ink); }
+  .chip-waiting { background: var(--warn-soft); border-color: var(--warn-soft); color: var(--ink); }
+  .chip-waiting .chip-dot { background: var(--warn); }
+  .chip-working { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .chip-info { background: var(--panel); border-color: var(--panel); color: var(--muted); }
+  .chip-source { min-height: 1.5rem; padding: 0 0.5rem; background: var(--panel); border-color: var(--panel); color: var(--muted); font-size: var(--fs-xs); }
 </style>

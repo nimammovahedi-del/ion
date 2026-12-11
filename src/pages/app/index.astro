@@ -1,48 +1,14 @@
 ---
+/** Today: her last day on a big clock, how she is beside her usual, what needs the family, what is coming up, and what you might do. */
 import AppLayout from '@/layouts/AppLayout.astro';
-import Opening from '@/components/app/today/Opening.astro';
-import Glance from '@/components/app/today/Glance.astro';
-import NeedsYou from '@/components/app/today/NeedsYou.astro';
-import WeekGlance from '@/components/app/today/WeekGlance.astro';
-import MightDo from '@/components/app/today/MightDo.astro';
-import { getHealthCards, getHerWords, getMedicines, getMetrics, getParent, getReport, getTasks, getToday, getViewer } from '@/lib/loaders';
-
-const [today, parent, viewer, report, cards, tasks, metrics, words, medicines] = await Promise.all([
-  getToday(), getParent(), getViewer(), getReport(), getHealthCards(), getTasks(), getMetrics(), getHerWords(), getMedicines(),
-]);
-const needsYou = tasks.filter((t) => t.status === 'needs-you');
+import { getViewer } from '@/lib/loaders';
+import { makeReport } from '@/lib/draw/report';
+import { makeApp } from '@/lib/draw/app';
+const viewer = await getViewer();
+const R = await makeReport();
+const A = await makeApp(R);
 ---
-<AppLayout
-  title="Today"
-  active="today"
-  heading={`Good morning, ${viewer.short}.`}
-  tone2={`Here is how your mom is today.`}
->
-  <div class="today">
-    <Opening
-      name={parent.short}
-      callTime={today.callTime}
-      callMinutes={today.callMinutes}
-      headline={report.headline}
-      overall={report.overall}
-      overallTone={report.overallTone}
-      quotes={report.quotes}
-      said={report.said}
-    />
-
-    <Glance cards={cards} metrics={metrics} words={words} medicines={medicines} />
-
-    <NeedsYou tasks={needsYou} viewer={viewer.short} />
-
-    <WeekGlance metrics={metrics} />
-
-    <MightDo items={report.suggestions} />
-  </div>
+<AppLayout title="Today" active="today" look="mist" heading={`Good morning, ${viewer.short}.`} lede="Here is how your mom is today.">
+  <Fragment slot="head-aside" set:html={A.todayAside()} />
+  <Fragment set:html={A.todayBody()} />
 </AppLayout>
-
-<style>
-  .today { container-type: inline-size; display: flex; flex-direction: column; gap: var(--s-10); min-width: 0; }
-  @media (max-width: 30rem) {
-    .today { gap: var(--s-8); }
-  }
-</style>

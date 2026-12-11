@@ -1,5 +1,5 @@
-@import '@fontsource-variable/outfit';
 @import './tokens.css';
+@import './mist.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }

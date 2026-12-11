@@ -7,7 +7,6 @@ import Button from '@/components/ui/Button.astro';
 import Part from '@/components/app/care/Part.astro';
 import Avatar from '@/components/app/care/Avatar.astro';
 import Bubble from '@/components/app/care/Bubble.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import AlsoOn from '@/components/app/care/AlsoOn.astro';
 import FormCard from '@/components/app/care/FormCard.astro';
 import Field from '@/components/app/care/Field.astro';
@@ -33,7 +32,6 @@ const answersSub = asked.length && oldest ? `The last ${NUMBER_WORDS[asked.lengt
 <AppLayout title="Ask tomorrow" active="ask"
   heading="Ask her something tomorrow."
   lede="Up to three questions a call, so it stays short and easy for her.">
-  <HeadArt slot="head-art" name="ask" />
   <Button slot="head-actions" href="#add" variant="secondary" size="sm"><Icon name="plus" size={16} />Add a question</Button>
   <LiveRegion />
 

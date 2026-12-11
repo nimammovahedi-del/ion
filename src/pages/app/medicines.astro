@@ -9,7 +9,6 @@ import SkyArt from '@/components/app/care/SkyArt.astro';
 import AlsoOn from '@/components/app/care/AlsoOn.astro';
 import Avatar from '@/components/app/care/Avatar.astro';
 import Bubble from '@/components/app/care/Bubble.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import FormCard from '@/components/app/care/FormCard.astro';
 import Field from '@/components/app/care/Field.astro';
 import ExampleNote from '@/components/app/care/ExampleNote.astro';
@@ -31,7 +30,6 @@ const twoLong = twoDay ? new Date(`${twoDay.date}T00:00:00Z`).toLocaleDateString
 <AppLayout title="Medicines" active="medicines"
   heading="Her pills."
   lede="Under your family's own names. Ion asks about them on the morning call and writes down what she says.">
-  <HeadArt slot="head-art" name="pills" />
   <Button slot="head-actions" href="#add" variant="secondary" size="sm"><Icon name="plus" size={16} />Add a label</Button>
   <LiveRegion />
 
@@ -177,7 +175,7 @@ const twoLong = twoDay ? new Date(`${twoDay.date}T00:00:00Z`).toLocaleDateString
   .meds :global(.med:target) { box-shadow: 0 0 0 3px var(--acc); border-radius: var(--r-sm); }
 
   /* two answers, both kept: a calm note beside the "?" day */
-  .two { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--butter-soft); line-height: 1.5; }
+  .two { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--warn-soft); line-height: 1.5; }
   .two h3 { display: flex; align-items: center; gap: var(--s-2); font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
   .two-mark { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--butter); box-shadow: inset 0 0 0 2px var(--ink); font-size: var(--fs-sm); font-weight: 600; }
   .two-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s-3) var(--s-4); }

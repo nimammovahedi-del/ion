@@ -2,10 +2,9 @@
 import AppLayout from '@/layouts/AppLayout.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import Capybara from '@/components/ui/Capybara.astro';
+import IonMark from '@/components/ui/IonMark.astro';
 import AgendaRow from '@/components/app/care/AgendaRow.astro';
 import Part from '@/components/app/care/Part.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import FormCard from '@/components/app/care/FormCard.astro';
 import Field from '@/components/app/care/Field.astro';
 import ExampleNote from '@/components/app/care/ExampleNote.astro';
@@ -26,7 +25,6 @@ const hasTask = days.some((d) => d.items.some((i) => i.isTask));
 <AppLayout title="Calendar" active="calendar"
   heading="The next two weeks."
   lede="One calendar for the whole family. Ion mentions what is coming up on her morning call.">
-  <HeadArt slot="head-art" name="calendar" />
   <Button slot="head-actions" href="#add" variant="secondary" size="sm"><Icon name="plus" size={16} />Add to the calendar</Button>
   <LiveRegion />
 
@@ -53,7 +51,7 @@ const hasTask = days.some((d) => d.items.some((i) => i.isTask));
       </ul>
     </nav>
     <p class="mentions">
-      <Capybara size={40} waves={false} ground="var(--surface)" label="" />
+      <IonMark size={40} />
       <span><b>Ion will bring up <span class="num" data-mentions={mentions}>{mentions}</span> of these</b> on her morning calls, a day or two before, so nothing catches her by surprise.</span>
     </p>
   </div>

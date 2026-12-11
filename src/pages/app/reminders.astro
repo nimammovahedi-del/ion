@@ -4,7 +4,6 @@ import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
 import ReminderRow from '@/components/app/care/ReminderRow.astro';
 import SkyArt from '@/components/app/care/SkyArt.astro';
-import HeadArt from '@/components/app/care/HeadArt.astro';
 import FormCard from '@/components/app/care/FormCard.astro';
 import Field from '@/components/app/care/Field.astro';
 import DayPills from '@/components/app/care/DayPills.astro';
@@ -27,7 +26,6 @@ const kindLabel = { medicine: 'Pills', appointment: 'An appointment', other: 'So
 <AppLayout title="Reminders" active="reminders"
   heading={`What Ion says to ${parent.short}.`}
   lede="Switch one off and Ion stops saying it, straight away.">
-  <HeadArt slot="head-art" name="bell" />
   <Button slot="head-actions" href="#add" variant="secondary" size="sm"><Icon name="plus" size={16} />Add a reminder</Button>
   <LiveRegion />
 
